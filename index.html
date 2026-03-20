@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB ATL Student Learning Journey — JPIS Jaipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--navy:#0a1628; --royal:#1a3a6e; --cobalt:#1657c5; --sky:#3b82f6;
+--mint:#10d9a0; --gold:#f5a623; --cream:#fafaf7; --card-bg:#ffffff;
+--text:#1a1a2e; --muted:#64748b; --border:#e2e8f0;
+--shadow:0 4px 24px rgba(10,22,40,.10); --shadow-lg:0 12px 48px rgba(10,22,40,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;color:var(--text);overflow-x:hidden;position:relative;}
+body::before{content:'';position:fixed;inset:0;background:
+radial-gradient(ellipse 80% 60% at 20% 10%,rgba(22,87,197,.22) 0%,transparent 70%),
+radial-gradient(ellipse 60% 50% at 80% 80%,rgba(16,217,160,.12) 0%,transparent 65%),
+radial-gradient(ellipse 50% 40% at 60% 30%,rgba(245,166,35,.08) 0%,transparent 60%);
+pointer-events:none;z-index:0;}
+.container{max-width:900px;margin:0 auto;padding:24px 16px;position:relative;z-index:1;}
+header{background:linear-gradient(135deg,var(--royal),var(--navy));border:1px solid rgba(59,130,246,.25);color:#fff;padding:44px 36px 36px;text-align:center;border-radius:20px;box-shadow:var(--shadow-lg);margin-bottom:28px;position:relative;overflow:hidden;}
+header::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(16,217,160,.18) 0%,transparent 70%);pointer-events:none;}
+.school-name{font-size:.78em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;opacity:.92;}
+header h1{font-family:'Playfair Display',serif;font-size:2.3em;margin-bottom:8px;letter-spacing:-.02em;background:linear-gradient(90deg,#fff 60%,var(--mint) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+header p{font-size:1em;color:rgba(255,255,255,.72);font-weight:300;letter-spacing:.03em;}
+.progress-track{background:rgba(255,255,255,.12);height:6px;border-radius:10px;margin-top:28px;overflow:hidden;}
+.progress-fill{background:linear-gradient(90deg,var(--sky),var(--mint));height:100%;width:0%;transition:width .7s cubic-bezier(.4,0,.2,1);border-radius:10px;}
+.progress-steps{display:flex;justify-content:space-between;margin-top:10px;}
+.progress-steps span{font-size:.72em;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:color .3s;}
+.progress-steps span.active{color:var(--mint);}
+.card{background:var(--card-bg);padding:32px;margin-bottom:22px;border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--border);animation:slideUp .5s ease both;}
+@keyframes slideUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+h2{font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:6px;font-size:1.7em;letter-spacing:-.01em;}
+.section-sub{color:var(--muted);font-size:.95em;margin-bottom:22px;line-height:1.6;}
+.step-badge{display:inline-block;background:linear-gradient(135deg,var(--cobalt),var(--sky));color:#fff;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+.options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px;}
+.option-card{background:var(--cream);padding:18px 16px;border-radius:13px;border:2px solid transparent;cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden;}
+.option-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(22,87,197,.06),rgba(16,217,160,.06));opacity:0;transition:opacity .25s;}
+.option-card:hover{border-color:var(--sky);transform:translateY(-3px);box-shadow:0 6px 20px rgba(22,87,197,.13);}
+.option-card:hover::before{opacity:1;}
+.option-card.selected{border-color:var(--cobalt);background:#eef4ff;box-shadow:0 4px 18px rgba(22,87,197,.18);}
+.option-card.selected::after{content:'✓';position:absolute;top:10px;right:12px;color:var(--cobalt);font-size:1em;font-weight:700;}
+.option-card h3{color:var(--navy);font-size:1em;margin-bottom:6px;font-weight:600;}
+.option-card p{color:var(--muted);font-size:.85em;line-height:1.5;}
+.group-label{grid-column:1/-1;font-size:.72em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:linear-gradient(90deg,rgba(245,166,35,.18),transparent);padding:6px 12px;border-radius:8px;margin-top:12px;}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px;margin-top:16px;}
+.subject-card{background:linear-gradient(135deg,var(--royal),var(--navy));color:#fff;padding:18px 12px;border-radius:14px;cursor:pointer;transition:all .25s ease;text-align:center;font-weight:600;font-size:.88em;border:2px solid transparent;box-shadow:0 3px 12px rgba(10,22,40,.18);line-height:1.35;}
+.subject-card:hover{transform:translateY(-4px);border-color:var(--mint);box-shadow:0 8px 24px rgba(16,217,160,.2);}
+.subject-card.active{border-color:var(--gold);box-shadow:0 6px 22px rgba(245,166,35,.22);}
+.topic-list{margin-top:18px;}
+.topic-item{background:var(--cream);padding:13px 16px;margin:8px 0;border-radius:10px;border-left:4px solid var(--cobalt);cursor:pointer;transition:all .22s ease;font-size:.93em;display:flex;justify-content:space-between;align-items:center;}
+.topic-item:hover{background:#eef4ff;transform:translateX(6px);border-left-color:var(--mint);}
+.topic-item span{color:var(--cobalt);font-size:.8em;font-weight:500;}
+button{background:linear-gradient(135deg,var(--cobalt),var(--royal));color:#fff;border:none;padding:13px 28px;margin-top:18px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.97em;font-weight:600;transition:all .25s ease;box-shadow:0 4px 16px rgba(22,87,197,.28);letter-spacing:.02em;}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(22,87,197,.38);filter:brightness(1.08);}
+button:active{transform:translateY(0);}
+button.mint-btn{background:linear-gradient(135deg,#0bbf8a,#089e74);box-shadow:0 4px 16px rgba(16,217,160,.28);}
+button.gold-btn{background:linear-gradient(135deg,#f5a623,#d4880e);box-shadow:0 4px 16px rgba(245,166,35,.28);}
+button.ghost-btn{background:transparent;border:2px solid var(--border);color:var(--muted);box-shadow:none;}
+button.ghost-btn:hover{border-color:var(--cobalt);color:var(--cobalt);}
+.info-box{background:linear-gradient(135deg,#eef4ff,#f0fdf9);border-left:4px solid var(--cobalt);padding:16px 18px;margin:16px 0;border-radius:10px;}
+.info-box h3{color:var(--navy);margin-bottom:5px;font-size:1em;}
+.info-box p{color:var(--muted);font-size:.9em;line-height:1.6;}
+select,textarea,input[type=text]{width:100%;padding:12px 14px;margin-top:8px;border:2px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:.95em;color:var(--text);background:var(--cream);transition:border-color .22s;}
+select:focus,textarea:focus,input[type=text]:focus{outline:none;border-color:var(--cobalt);background:#fff;}
+textarea{min-height:110px;resize:vertical;}
+.atl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;}
+.atl-item{display:flex;align-items:center;gap:10px;background:var(--cream);padding:12px 14px;border-radius:9px;border:2px solid transparent;cursor:pointer;transition:all .2s;}
+.atl-item:hover{border-color:var(--sky);background:#eef4ff;}
+.atl-item input{width:auto;margin:0;accent-color:var(--cobalt);}
+.atl-item label{cursor:pointer;font-size:.9em;font-weight:500;}
+.sim-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.sim-tab{padding:10px 20px;border-radius:22px;border:2px solid var(--border);cursor:pointer;font-size:.88em;font-weight:600;transition:all .2s;background:#fff;color:var(--muted);letter-spacing:.02em;}
+.sim-tab:hover{border-color:var(--cobalt);color:var(--cobalt);}
+.sim-tab.active{background:var(--cobalt);border-color:var(--cobalt);color:#fff;box-shadow:0 4px 14px rgba(22,87,197,.3);}
+.sim-panel{display:none;}
+.sim-panel.active{display:block;animation:slideUp .35s ease;}
+.launch-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(135deg,var(--royal),var(--navy));border-radius:14px;padding:18px 22px;margin-bottom:20px;color:#fff;}
+.launch-bar h3{font-family:'Playfair Display',serif;font-size:1.15em;letter-spacing:-.01em;}
+.launch-bar p{font-size:.82em;opacity:.75;margin-top:3px;}
+.launch-btn{background:var(--mint);color:var(--navy);border:none;padding:10px 22px;border-radius:22px;font-weight:700;font-size:.85em;cursor:pointer;transition:all .2s;white-space:nowrap;margin-top:0;}
+.launch-btn:hover{background:#0bbf8a;transform:translateY(-2px);box-shadow:0 4px 14px rgba(16,217,160,.4);}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.res-card{background:var(--cream);border:2px solid var(--border);border-radius:13px;padding:18px;cursor:pointer;transition:all .22s;text-decoration:none;display:block;position:relative;overflow:hidden;}
+.res-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(22,87,197,.04),rgba(16,217,160,.04));opacity:0;transition:opacity .22s;}
+.res-card:hover{border-color:var(--cobalt);transform:translateY(-3px);box-shadow:0 6px 22px rgba(22,87,197,.14);}
+.res-card:hover::before{opacity:1;}
+.res-icon{font-size:1.8em;margin-bottom:10px;}
+.res-source{font-size:.7em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);margin-bottom:5px;}
+.res-title{font-weight:600;color:var(--navy);font-size:.95em;margin-bottom:6px;line-height:1.4;}
+.res-desc{font-size:.82em;color:var(--muted);line-height:1.5;}
+.res-arrow{position:absolute;top:14px;right:14px;color:var(--cobalt);font-size:.85em;opacity:.6;}
+.concept-box{background:linear-gradient(135deg,#eef4ff,#f0fdf9);border-radius:13px;padding:20px;margin-bottom:16px;border:2px solid rgba(22,87,197,.12);}
+.concept-box h4{color:var(--cobalt);font-weight:700;font-size:.85em;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+.concept-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{background:#fff;border:2px solid var(--border);border-radius:20px;padding:5px 14px;font-size:.82em;font-weight:600;color:var(--navy);transition:all .2s;cursor:pointer;}
+.chip:hover{border-color:var(--cobalt);background:#eef4ff;color:var(--cobalt);}
+.quiz-area{display:flex;flex-direction:column;gap:16px;}
+.q-block{background:var(--cream);border:2px solid var(--border);border-radius:13px;padding:20px;}
+.q-block .q-text{font-weight:600;color:var(--navy);margin-bottom:14px;font-size:.97em;line-height:1.5;}
+.q-options{display:flex;flex-direction:column;gap:8px;}
+.q-opt{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:9px;border:2px solid var(--border);cursor:pointer;transition:all .2s;font-size:.9em;}
+.q-opt:hover{border-color:var(--sky);background:#eef4ff;}
+.q-opt.correct{border-color:var(--mint);background:#f0fdf4;color:#065f46;font-weight:600;}
+.q-opt.wrong{border-color:#ef4444;background:#fef2f2;color:#991b1b;}
+.q-opt.disabled{pointer-events:none;}
+.q-letter{width:26px;height:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.78em;font-weight:700;flex-shrink:0;color:var(--muted);}
+.q-opt.correct .q-letter{background:var(--mint);color:#fff;}
+.q-opt.wrong .q-letter{background:#ef4444;color:#fff;}
+.q-exp{margin-top:12px;padding:12px;background:#f0fdf4;border-radius:8px;font-size:.85em;color:#065f46;line-height:1.55;display:none;}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+@media(max-width:600px){.report-grid{grid-column:1fr;}}
+.report-field{background:var(--cream);padding:16px;border-radius:11px;border-left:4px solid var(--mint);}
+.report-field.full{grid-column:1/-1;}
+.report-field label{font-size:.75em;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt);display:block;margin-bottom:5px;}
+.report-field p{color:var(--text);font-size:.95em;line-height:1.55;}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.hidden{display:none!important;}
+/* Student name input */
+.name-row{display:flex;gap:12px;align-items:flex-end;margin-bottom:4px;flex-wrap:wrap;}
+.name-row input{max-width:320px;margin-top:0;}
+footer{text-align:center;padding:28px 16px 10px;font-size:.82em;letter-spacing:.04em;}
+footer .footer-main{color:rgba(255,255,255,.4);}
+footer .footer-powered{color:var(--mint);font-weight:600;letter-spacing:.08em;margin-top:8px;font-size:.88em;}
+@media(max-width:640px){
+header{padding:28px 20px 24px;}
+header h1{font-size:1.55em;}
+.card{padding:22px 18px;}
+h2{font-size:1.35em;}
+.options-grid{grid-template-columns:1fr;}
+.res-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="school-name">🏫 Jayshree Periwal International School, Jaipur</div>
+<h1>🎓 My IB Learning Journey</h1>
+<p>International Baccalaureate Diploma Programme · Your Personal Study Session · May 2026 Syllabus</p>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<div class="progress-steps">
+<span id="ps1">My Profile</span><span id="ps2">My Approach</span><span id="ps3">My Subject</span>
+<span id="ps4">Explore</span><span id="ps5">Reflect</span><span id="ps6">My Report</span>
+</div>
+</header>
+
+<!-- STEP 1 — Student first-person language -->
+<div class="card" id="module1">
+<div class="step-badge">Step 1 of 6</div>
+<h2>Discover My Learner Profile</h2>
+<p class="section-sub">Select the profile that best describes how <strong>you</strong> learn.</p>
+
+<div class="name-row">
+<div style="flex:1;min-width:220px;">
+<label style="font-weight:600;color:var(--navy);font-size:.95em;">Your Name (optional)</label>
+<input type="text" id="studentName" placeholder="e.g. Priya Sharma">
+</div>
+</div>
+
+<div class="options-grid" style="margin-top:20px;">
+<div class="option-card" onclick="selectLearner(this,'Inquiry-driven Learner')">
+<h3>🔍 Inquiry-driven Learner</h3>
+<p>I learn by questioning, investigating and exploring topics deeply.</p>
+</div>
+<div class="option-card" onclick="selectLearner(this,'Conceptual Thinker')">
+<h3>💡 Conceptual Thinker</h3>
+<p>I prefer big ideas and connecting concepts across subjects.</p>
+</div>
+<div class="option-card" onclick="selectLearner(this,'Collaborative Learner')">
+<h3>🤝 Collaborative Learner</h3>
+<p>I thrive sharing ideas and building knowledge with others.</p>
+</div>
+<div class="option-card" onclick="selectLearner(this,'Independent Learner')">
+<h3>🎯 Independent Learner</h3>
+<p>I excel at self-directed study and managing my own journey.</p>
+</div>
+<div class="option-card" onclick="selectLearner(this,'Reflective, Feedback-oriented Learner')">
+<h3>🔄 Reflective Learner</h3>
+<p>I grow through feedback, reflection and continuous improvement.</p>
+</div>
+</div>
+<button id="continueBtn1" class="hidden" onclick="showStep2()">Continue to Learning Approaches →</button>
+</div>
+
+<!-- STEP 2 — Student chooses how they want to learn today -->
+<div id="module2" class="card hidden">
+<div class="step-badge">Step 2 of 6</div>
+<h2>How Do I Want to Learn Today?</h2>
+<p class="section-sub">Choose the learning approach that suits you best for this session.</p>
+<div class="options-grid">
+<div class="option-card" onclick="selectApproach(this,'Inquiry-based Learning')">
+<h3>🔬 Inquiry-based</h3>
+<p>I want to learn by questioning, investigating and exploring.</p>
+</div>
+<div class="option-card" onclick="selectApproach(this,'Conceptual Understanding')">
+<h3>🧠 Conceptual</h3>
+<p>I want to understand the big ideas and how they connect.</p>
+</div>
+<div class="option-card" onclick="selectApproach(this,'Local & Global Contexts')">
+<h3>🌍 Real-World Contexts</h3>
+<p>I want to connect my learning to real-world situations.</p>
+</div>
+<div class="option-card" onclick="selectApproach(this,'Teamwork & Collaboration')">
+<h3>👥 Collaboration</h3>
+<p>I want to explore by sharing and building ideas with others.</p>
+</div>
+<div class="option-card" onclick="selectApproach(this,'Differentiated Learning')">
+<h3>🎨 My Own Pace</h3>
+<p>I want a tailored approach that fits my individual strengths.</p>
+</div>
+<div class="option-card" onclick="selectApproach(this,'Assessment-Informed Learning')">
+<h3>📊 Assessment-Focused</h3>
+<p>I want to use feedback and assessment to improve my grades.</p>
+</div>
+</div>
+<button id="continueBtn2" class="hidden" onclick="showStep3()">Continue to Subject Selection →</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="module3" class="card hidden">
+<div class="step-badge">Step 3 of 6</div>
+<h2>Choose My Subject &amp; Topic</h2>
+<p class="section-sub">Select a subject from any IB group below, then click a topic to launch your personalised study session.</p>
+<div class="subject-grid" id="subjectGrid"></div>
+<div id="topicSection" class="hidden">
+<h3 style="margin-top:26px;color:var(--navy);font-family:'Playfair Display',serif;">Select a Topic to Study</h3>
+<p class="section-sub" style="margin-top:4px;">Click any topic to open your interactive 4-tab study session.</p>
+<div class="topic-list" id="topicList"></div>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div id="module4" class="card hidden">
+<div class="step-badge">Step 4 of 6</div>
+<h2>My Interactive Study Session</h2>
+<p class="section-sub" id="sim-subtitle"></p>
+<div class="sim-tabs">
+<div class="sim-tab active" onclick="switchTab('explain',this)">📖 Explain It</div>
+<div class="sim-tab" onclick="switchTab('example',this)">🔬 Real Example</div>
+<div class="sim-tab" onclick="switchTab('quiz',this)">🧩 Test Myself</div>
+<div class="sim-tab" onclick="switchTab('connect',this)">🔗 IB Connections</div>
+</div>
+<div class="sim-panel active" id="panel-explain"></div>
+<div class="sim-panel" id="panel-example"></div>
+<div class="sim-panel" id="panel-quiz"></div>
+<div class="sim-panel" id="panel-connect"></div>
+<button class="mint-btn" style="margin-top:24px;" onclick="showStep5()">I've finished studying — go to My Reflection →</button>
+</div>
+
+<!-- STEP 5 — Student self-reflection -->
+<div id="module5" class="card hidden">
+<div class="step-badge">Step 5 of 6</div>
+<h2>My Learning Reflection &amp; ATL Check</h2>
+<div class="info-box">
+<h3>Why Reflect?</h3>
+<p>Thinking about your own thinking — metacognition — is a core IB skill. Taking a moment to reflect deepens your understanding and helps you remember what you've learned.</p>
+</div>
+<label style="display:block;margin-top:18px;font-weight:600;color:var(--navy);">How confident do I feel about this topic now?</label>
+<select id="confidence">
+<option value="">— Select my confidence level —</option>
+<option>Very confident — I could explain this to someone else</option>
+<option>Confident — I understand the key ideas</option>
+<option>Somewhat confident — I need a bit more practice</option>
+<option>Not yet confident — I need more support with this</option>
+</select>
+<label style="display:block;margin-top:22px;font-weight:600;color:var(--navy);">Which ATL skills did I practise today?</label>
+<div class="atl-grid">
+<div class="atl-item"><input type="checkbox" id="atl1" value="Thinking Skills (Critical, Creative, Transfer)"><label for="atl1">🧠 Thinking Skills</label></div>
+<div class="atl-item"><input type="checkbox" id="atl2" value="Communication Skills"><label for="atl2">💬 Communication Skills</label></div>
+<div class="atl-item"><input type="checkbox" id="atl3" value="Social Skills (Collaboration)"><label for="atl3">🤝 Social Skills</label></div>
+<div class="atl-item"><input type="checkbox" id="atl4" value="Self-Management Skills"><label for="atl4">🎯 Self-Management Skills</label></div>
+<div class="atl-item"><input type="checkbox" id="atl5" value="Research Skills"><label for="atl5">🔍 Research Skills</label></div>
+</div>
+<label style="display:block;margin-top:22px;font-weight:600;color:var(--navy);">My reflection on today's learning:</label>
+<textarea id="reflection" placeholder="What did I learn today? What connections did I make? What surprised me? What questions do I still have? How will this help me in my exams or IA?"></textarea>
+<button onclick="generateReport()" class="gold-btn">Generate My Personal Learning Report 📄</button>
+</div>
+
+<!-- STEP 6 — Student's own report -->
+<div id="module6" class="card hidden">
+<div class="step-badge">Step 6 of 6</div>
+<h2>📊 My Personal Learning Report</h2>
+<p class="section-sub">A complete record of my IB study session — Jayshree Periwal International School, Jaipur.</p>
+<div class="report-grid">
+<div class="report-field"><label>My Name</label><p id="rName"></p></div>
+<div class="report-field"><label>My Learner Profile</label><p id="rProfile"></p></div>
+<div class="report-field"><label>Learning Approach</label><p id="rApproach"></p></div>
+<div class="report-field"><label>Subject</label><p id="rSubject"></p></div>
+<div class="report-field"><label>Topic I Studied</label><p id="rTopic"></p></div>
+<div class="report-field"><label>My Confidence Level</label><p id="rConfidence"></p></div>
+<div class="report-field"><label>ATL Skills I Practised</label><p id="rATL"></p></div>
+<div class="report-field full"><label>My Reflection</label><p id="rReflection" style="white-space:pre-wrap;"></p></div>
+<div class="report-field"><label>Date</label><p id="rDate"></p></div>
+<div class="report-field"><label>School</label><p>Jayshree Periwal International School, Jaipur</p></div>
+</div>
+<div class="btn-row">
+<button onclick="window.print()">📥 Save as PDF</button>
+<button style="background:linear-gradient(135deg,#25D366,#128C7E)" onclick="shareWhatsApp()">📱 Share on WhatsApp</button>
+<button style="background:linear-gradient(135deg,#EA4335,#C5221F)" onclick="shareEmail()">✉️ Email My Report</button>
+<button class="ghost-btn" onclick="resetPlatform()">🔄 Start a New Topic</button>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="footer-main">✨ Aligned with IB Approaches to Teaching and Learning (ATTL) · Empowering Student Agency &amp; Metacognition · May 2026 Syllabus</div>
+<div class="footer-powered">⚡ Powered by interACTIVE EDUCATION</div>
+</footer>
+
+<script>
+const state = { name:'', profile:'', approach:'', subject:'', topic:'', confidence:'', atl:[], reflection:'' };
+
+/* ═══════════════════════════════════════════════════════════
+   SUBJECT DATA — JPIS JAIPUR · IB DP May 2026 Syllabuses
+   Organised by IB Subject Group
+═══════════════════════════════════════════════════════════ */
+const subjectGroups = {
+  'Group 1 — Studies in Language & Literature': ['Hindi A Literature','English A Lang & Lit'],
+  'Group 2 — Language Acquisition': ['Hindi B','English B','French B','French Ab Initio','Spanish B','Spanish Ab Initio'],
+  'Group 3 — Individuals & Societies': ['Business Management','Economics','History','Psychology','Global Politics','ESS (Group 3)'],
+  'Group 4 — Sciences': ['Biology','Chemistry','Physics','Computer Science','Design Technology','ESS (Group 4)'],
+  'Group 5 — Mathematics': ['Mathematics AA','Mathematics AI'],
+  'Group 6 — The Arts': ['Visual Arts','Dance','Theory of Knowledge']
+};
+
+const subjectTopics = {
+'Hindi A Literature':[
+  'Part 1 — Readers, Writers and Texts: साहित्यिक विधाएँ (literary genres)',
+  'Part 1 — भाषा और शैली: Tone, diction, imagery and stylistic devices',
+  'Part 1 — पाठक, लेखक और पाठ: Purpose, audience and context',
+  'Part 1 — Unseen text analysis (Paper 1 — guided literary analysis)',
+  'Part 2 — Time and Space: साहित्य और सांस्कृतिक संदर्भ (literature in historical/cultural context)',
+  'Part 2 — काव्य का अध्ययन: Reading poetry — rhythm, metre, imagery and voice',
+  'Part 2 — गद्य का अध्ययन: Narrative technique, characterisation and theme',
+  'Part 2 — नाटक का अध्ययन: Drama — structure, dialogue and performance context',
+  'Part 3 — Intertextuality — Readers, Writers and Texts across literary works',
+  'Part 3 — Global issue and literary representation',
+  'HL — Individual Oral: Global issue linked to two literary works',
+  'HL — Higher Level Essay: Formal academic literary analysis (1,200–1,500 words)',
+  'Paper 2 — Comparative essay on two literary works studied'
+],
+'English A Lang & Lit':[
+  'Part 1 — Readers, Writers and Texts: purpose and audience',
+  'Part 1 — Language and context: how context shapes meaning',
+  'Part 1 — Stylistic analysis: tone, diction, syntax and imagery',
+  'Part 1 — Non-literary text types: speech, advertisement, article, blog',
+  'Part 2 — Time and Space: literature in historical/cultural context',
+  'Part 2 — Reading literary works: prose, poetry and drama',
+  'Part 2 — Narrative voice, perspective and characterisation',
+  'Part 2 — Theme and symbolism in literary texts',
+  'Part 3 — Intertextuality: comparing and connecting texts',
+  'Part 3 — Global issue and textual representation',
+  'HL: Individual oral — global issue linked to two works',
+  'HL: Higher Level Essay — formal academic literary analysis',
+  'Paper 1 (SL): Guided textual analysis — unseen non-literary text',
+  'Paper 1 (HL): Comparative textual analysis — two unseen texts',
+  'Paper 2: Comparative essay on two literary works'
+],
+'Hindi B':[
+  'Identities — personal values, beliefs, subcultures and life experiences',
+  'Experiences — daily routines, leisure, travel and rites of passage',
+  'Human ingenuity — science, technology, arts, media and entertainment',
+  'Social organisation — community structures, education and the workplace',
+  'Sharing the planet — environment, ethics, human rights and peace',
+  'Listening and reading comprehension — authentic texts and audio materials',
+  'Writing tasks — formal and informal registers: letter, article, blog, report, speech',
+  'Individual oral — stimulus-based discussion on course themes',
+  'HL: Literature — reading and discussing literary texts in Hindi',
+  'HL: Higher-level writing tasks with greater complexity and range',
+  'Grammar and vocabulary — tenses, sentence structure, connectives and register'
+],
+'English B':[
+  'Identities — personal values, beliefs, subcultures and life experiences',
+  'Experiences — daily routines, leisure, travel and rites of passage',
+  'Human ingenuity — science, technology, arts, media and entertainment',
+  'Social organisation — community structures, education and the workplace',
+  'Sharing the planet — environment, ethics, human rights and peace',
+  'Reading comprehension — authentic texts: articles, reports, essays, letters',
+  'Writing tasks — formal and informal registers: email, letter, report, blog, speech',
+  'Listening comprehension — authentic audio and video materials',
+  'Individual oral — stimulus-based discussion on course themes',
+  'HL: Literature — reading and discussing two literary works in English',
+  'HL: Higher-level writing tasks requiring greater linguistic range',
+  'Grammar and vocabulary — advanced tenses, conditionals, discourse markers'
+],
+'French B':[
+  'Identités — valeurs personnelles, sous-cultures et expériences de vie',
+  'Expériences — routines quotidiennes, loisirs, voyages et rites de passage',
+  'Ingéniosité humaine — sciences, technologie, arts, médias et divertissement',
+  'Organisation sociale — structures communautaires, éducation et travail',
+  'Partager la planète — environnement, éthique, droits de l\'homme et paix',
+  'Compréhension écrite — textes authentiques variés',
+  'Production écrite — lettre formelle/informelle, article, blog, rapport, discours',
+  'Compréhension orale — documents audio et vidéo authentiques',
+  'Expression orale individuelle — discussion basée sur un stimulus',
+  'HL: Littérature — lecture et analyse de deux œuvres littéraires en français',
+  'HL: Production écrite avancée avec une plus grande variété linguistique',
+  'Grammaire et vocabulaire — temps, subjonctif, connecteurs et registres'
+],
+'French Ab Initio':[
+  'Social relationships — greetings, family, friends and personal identity',
+  'Daily life — school, hobbies, food, shopping and routines',
+  'Free time and leisure — sports, media, entertainment and celebrations',
+  'Travel and transport — countries, directions, transport and holidays',
+  'Health and the body — illness, body parts, healthy lifestyle',
+  'The environment — weather, seasons, nature and environmental issues',
+  'Listening comprehension — simple authentic audio materials',
+  'Reading comprehension — simple authentic texts (menus, signs, adverts, short articles)',
+  'Writing tasks — simple texts: messages, postcards, emails, diary entries',
+  'Individual oral — responding to a visual stimulus with guided questions',
+  'Grammar — present, past (passé composé/imparfait), future, pronouns and adjective agreement',
+  'Core vocabulary building — numbers, colours, time expressions and connectors'
+],
+'Spanish B':[
+  'Identidades — valores personales, subculturas y experiencias de vida',
+  'Experiencias — rutinas diarias, ocio, viajes y ritos de paso',
+  'Ingenio humano — ciencia, tecnología, arte, medios y entretenimiento',
+  'Organización social — estructuras comunitarias, educación y trabajo',
+  'Compartir el planeta — medio ambiente, ética, derechos humanos y paz',
+  'Comprensión lectora — textos auténticos variados',
+  'Producción escrita — carta formal/informal, artículo, blog, informe, discurso',
+  'Comprensión auditiva — materiales de audio y vídeo auténticos',
+  'Expresión oral individual — conversación a partir de un estímulo',
+  'Gramática y vocabulario — tiempos verbales, subjuntivo, conectores y registros'
+],
+'Spanish Ab Initio':[
+  'Relaciones sociales — saludos, familia, amigos e identidad personal',
+  'Vida cotidiana — escuela, aficiones, comida, compras y rutinas',
+  'Tiempo libre y ocio — deportes, medios, entretenimiento y fiestas',
+  'Viajes y transporte — países, direcciones, transporte y vacaciones',
+  'Salud y el cuerpo — enfermedades, partes del cuerpo, estilo de vida sano',
+  'El medio ambiente — clima, estaciones, naturaleza y problemas ambientales',
+  'Comprensión auditiva — materiales de audio simples y auténticos',
+  'Comprensión lectora — textos simples: menús, señales, anuncios, artículos cortos',
+  'Producción escrita — mensajes, postales, correos electrónicos, entradas de diario',
+  'Expresión oral individual — respuesta a un estímulo visual con preguntas guiadas',
+  'Gramática — presente, pretérito indefinido/imperfecto, futuro y pronombres',
+  'Vocabulario básico — números, colores, expresiones de tiempo y conectores'
+],
+'Business Management':[
+  '1.1 What is a business? — nature, purpose and role',
+  '1.2 Types of business entities — sole trader, partnership, company, NGO',
+  '1.3 Business objectives — mission, vision, SMART goals and ethics',
+  '1.4 Stakeholders — internal and external, conflicts of interest',
+  '1.5 Growth and evolution — internal vs external growth, economies of scale',
+  '1.6 Multinational companies (MNCs) — benefits and challenges (HL)',
+  '2.1 Introduction to human resource management — HR planning and recruitment',
+  '2.2 Organisational structure — hierarchy, delegation, span of control',
+  '2.3 Leadership and management styles',
+  '2.4 Motivation and demotivation — Maslow, Herzberg, Taylor',
+  '2.5 Organisational culture (HL)',
+  '2.6 Communication — channels, barriers, IT in business',
+  '2.7 Industrial and employee relations (HL)',
+  '3.1 Introduction to finance — role of finance',
+  '3.2 Sources of finance — internal and external',
+  '3.3 Costs and revenues — fixed, variable, contribution',
+  '3.4 Final accounts — income statement and balance sheet',
+  '3.5 Profitability and liquidity ratio analysis',
+  '3.6 Debt/equity ratio analysis (HL)',
+  '3.7 Cash flow — forecasting and management',
+  '3.8 Investment appraisal — payback, ARR, NPV (HL)',
+  '3.9 Budgets and variance analysis (HL)',
+  '4.1 Introduction to marketing — role and planning',
+  '4.2 Market research — primary and secondary, sampling',
+  '4.3 Marketing mix (4Ps) — product, price, place, promotion',
+  '4.4 Marketing strategy — segmentation, targeting, positioning',
+  '4.5 The extended marketing mix (7Ps) (HL)',
+  '4.6 International marketing (HL)',
+  '5.1 Introduction to operations management',
+  '5.2 Operations methods — job, batch, mass, lean production',
+  '5.3 Lean production and quality management',
+  '5.4 Location of production',
+  '5.5 Production planning (HL)',
+  '5.6 Research and development (HL)',
+  '5.7 Crisis management and contingency planning (HL)'
+],
+'Economics':[
+  'Unit 1: Introduction to Economics — scarcity, choice and opportunity cost',
+  'Unit 1: Economic systems — free market, planned and mixed',
+  'Unit 1: Production Possibility Curve (PPC) and economic growth',
+  'Unit 2: Demand — Law of demand and demand curves',
+  'Unit 2: Supply — Law of supply and supply curves',
+  'Unit 2: Competitive market equilibrium and price mechanism',
+  'Unit 2: Elasticity — PED, YED, PES and XED',
+  'Unit 2: Government intervention — price controls, taxes and subsidies',
+  'Unit 2: Market failure — externalities and public goods',
+  'Unit 2: Information asymmetry and merit/demerit goods',
+  'Unit 2 (HL): Market structures — perfect competition and monopoly',
+  'Unit 2 (HL): Oligopoly and monopolistic competition',
+  'Unit 2 (HL): Behavioural economics',
+  'Unit 3: Measures of economic activity — GDP and GNP',
+  'Unit 3: Unemployment — causes, types and consequences',
+  'Unit 3: Inflation and deflation — causes and consequences',
+  'Unit 3: Fiscal policy — government spending and taxation',
+  'Unit 3: Monetary policy — interest rates and money supply',
+  'Unit 3: Supply-side policies',
+  'Unit 3: Economic growth — causes, benefits and costs',
+  'Unit 3 (HL): Income inequality — Lorenz curve and Gini coefficient',
+  'Unit 3 (HL): Phillips curve — inflation-unemployment relationship',
+  'Unit 4: International trade — comparative advantage and trade patterns',
+  'Unit 4: Free trade and protectionism — tariffs, quotas and subsidies',
+  'Unit 4: Exchange rates — fixed, floating and managed',
+  'Unit 4: Balance of payments — current account and financial account',
+  'Unit 4: Economic integration — trade blocs and currency unions',
+  'Unit 4 (HL): Terms of trade and Marshall-Lerner condition',
+  'Unit 4: Development economics — poverty, inequality and growth strategies',
+  'Unit 4: Sustainable development goals (SDGs) and environmental sustainability'
+],
+'History':[
+  'P1: Military leaders — conquest and governance',
+  'P1: Conquest and its impact — Americas and East Asia',
+  'P1: The move to global war — Japan and Germany',
+  'P1: Rights and protest — Civil Rights USA and Apartheid South Africa',
+  'P1: Conflict and intervention — Rwanda and Kosovo',
+  'P2: Causes and effects of 20th-century wars',
+  'P2: Authoritarian states — rise and consolidation of power',
+  'P2: The Cold War — superpower tensions and rivalries (1947–1991)',
+  'P2: Independence movements (1800–2000)',
+  'P2: Society and culture in the 20th century',
+  'P2: Nationalism and independence in India and South Asia',
+  'HL P3: The Russian Revolution and the Soviet Union (1905–1941)',
+  'HL P3: Europe and the First World War (1871–1918)',
+  'HL P3: The Second World War and the Holocaust',
+  'HL P3: The Cold War in Europe',
+  'HL P3: Post-war developments in South and East Asia (1945–1979)'
+],
+'Psychology':[
+  'Biological approach — brain and behaviour',
+  'Biological approach — genetics and evolution',
+  'Biological approach — neuroplasticity and the brain (HL)',
+  'Cognitive approach — cognitive processing and memory models',
+  'Cognitive approach — schema theory and reconstructive memory',
+  'Cognitive approach — reliability of cognitive processes',
+  'Cognitive approach — emotion and cognition (HL)',
+  'Sociocultural approach — social identity and group dynamics',
+  'Sociocultural approach — social norms and cultural influences',
+  'Sociocultural approach — cultural and gender influences on behaviour',
+  'Sociocultural approach — globalisation and behaviour (HL)',
+  'Extension: Developmental psychology — cognitive development (Piaget & Vygotsky)',
+  'Extension: Developmental psychology — social and emotional development',
+  'Extension: Developmental psychology — attachment theory',
+  'Extension: Abnormal psychology — diagnosis and classification (DSM)',
+  'Extension: Abnormal psychology — biological, cognitive and sociocultural explanations',
+  'Extension: Abnormal psychology — treatment of mental disorders',
+  'Extension: Health psychology — models of health behaviour',
+  'Extension: Health psychology — stress and biological/psychological explanations',
+  'Extension: Health psychology — chronic disease and health promotion',
+  'Extension: Human relationships — personal relationships',
+  'Extension: Human relationships — group dynamics',
+  'Extension: Human relationships — social responsibility',
+  'Research methodology — experimental method and variables',
+  'Research methodology — qualitative research methods',
+  'Research methodology — ethical considerations in psychology'
+],
+'Global Politics':[
+  'Core Theme: Understanding Power and Global Politics — key concepts (power, sovereignty, legitimacy, interdependence)',
+  'Core Topic: People, power and politics — political actors, states and non-state actors',
+  'Core Topic: Power, authority and governance — types of political systems',
+  'Core Topic: Sovereignty and globalisation — challenges to state sovereignty',
+  'Core Topic: Political legitimacy and accountability — democratic and non-democratic governance',
+  'Thematic Study 1: Rights and Justice — human rights frameworks and violations',
+  'Thematic Study 1: Rights and Justice — justice mechanisms and international courts',
+  'Thematic Study 1: Rights and Justice — rights of indigenous peoples and minorities',
+  'Thematic Study 2: Development and Sustainability — measuring development and inequality',
+  'Thematic Study 2: Development and Sustainability — UN SDGs and sustainable development',
+  'Thematic Study 2: Development and Sustainability — environmental governance and climate change',
+  'Thematic Study 3: Peace and Conflict — causes and types of conflict',
+  'Thematic Study 3: Peace and Conflict — peacekeeping and peacebuilding (UN, regional organisations)',
+  'Thematic Study 3: Peace and Conflict — terrorism, extremism and security',
+  'HL: Global Political Challenges — nuclear proliferation',
+  'HL: Global Political Challenges — global migration and displacement',
+  'HL: Global Political Challenges — global health',
+  'HL: Global Political Challenges — digital politics and cyber security',
+  'HL: Global Political Challenges — global economic justice',
+  'HL: Global Political Challenges — gender and politics',
+  'HL: Global Political Challenges — food security',
+  'HL: Global Political Challenges — energy security',
+  'Internal Assessment: Engagement Project — political issue investigation'
+],
+'ESS (Group 3)':[
+  'Topic 1: Foundations — systems thinking, sustainability and perspectives',
+  'Topic 2: Ecology — ecosystems, energy flows, population dynamics, biogeochemical cycles',
+  'Topic 3: Biodiversity and Conservation — measuring biodiversity, threats and conservation strategies',
+  'Topic 4: Water — freshwater systems, water security, pollution and management',
+  'Topic 5: Land — soil systems, land use, food production and land degradation',
+  'Topic 6: Atmosphere and Climate Change — greenhouse effect, climate change impacts and responses',
+  'Topic 7: Natural Resources and Human Populations — fossil fuels, renewables, demographic transition',
+  'Topic 8 (new 2026): Urban Systems — urbanisation, urban planning and sustainability',
+  'HL Lens: Environmental Law — international environmental agreements and enforcement',
+  'HL Lens: Environmental and Ecological Economics — natural capital, ecosystem services, green economy',
+  'HL Lens: Environmental Ethics — ethical frameworks applied to environmental issues',
+  'Internal Assessment — individual investigation into a local environmental issue'
+],
+'Biology':[
+  'A1.1 Water','A1.2 Nucleic acids',
+  'A2.1 Origins of cells (HL)','A2.2 Cell structure','A2.3 Viruses (HL)',
+  'A3.1 Diversity of organisms','A3.2 Classification and cladistics (HL)',
+  'A4.1 Evolution and speciation','A4.2 Conservation of biodiversity',
+  'B1.1 Carbohydrates and lipids','B1.2 Proteins',
+  'B2.1 Membranes and membrane transport','B2.2 Organelles and compartmentalization','B2.3 Cell specialization',
+  'B3.1 Gas exchange','B3.2 Transport','B3.3 Muscle and motility (HL)',
+  'B4.1 Adaptation to environment','B4.2 Ecological niches',
+  'C1.1 Enzymes and metabolism','C1.2 Cell respiration','C1.3 Photosynthesis',
+  'C2.1 Chemical signalling (HL)','C2.2 Neural signalling',
+  'C3.1 Integration of body systems','C3.2 Defence against disease',
+  'C4.1 Populations and communities','C4.2 Transfers of energy and matter',
+  'D1.1 DNA replication','D1.2 Protein synthesis','D1.3 Mutations and gene editing',
+  'D2.1 Cell and nuclear division','D2.2 Gene expression (HL)','D2.3 Water potential',
+  'D3.1 Reproduction','D3.2 Inheritance','D3.3 Homeostasis',
+  'D4.1 Natural selection','D4.2 Stability and change','D4.3 Climate change'
+],
+'Chemistry':[
+  'S1.1 Particulate matter','S1.2 The atom','S1.3 Electron configurations',
+  'S1.4 Counting particles — the mole','S1.5 Ideal gases',
+  'S2.1 Ionic bonds and structure','S2.2 Covalent bonding and intermolecular forces',
+  'S2.3 Metallic bonding','S2.4 From models to materials (bonding triangle)',
+  'S3.1 The periodic table — classification of elements',
+  'S3.2 Classification of organic compounds — functional groups (HL)',
+  'R1.1 Measuring enthalpy changes','R1.2 Energy cycles in reactions (HL)',
+  'R1.3 Entropy and spontaneity',
+  'R2.1 How fast? — Rate of chemical change',
+  'R2.2 How far? — Extent of chemical change (equilibrium)',
+  'R2.3 pH regulation — Acid-base equilibria',
+  'R3.1 Electron transfer reactions — Oxidation and reduction',
+  'R3.2 Electron sharing reactions — Organic mechanisms',
+  'R3.3 Electron-pair sharing reactions — Nucleophilic substitution & addition (HL)'
+],
+'Physics':[
+  'A.1 Kinematics','A.2 Forces and Momentum','A.3 Work, Energy, and Power',
+  'A.4 Rigid Body Mechanics (HL)','A.5 Special Relativity (HL)',
+  'B.1 Thermal Energy Transfers','B.2 Greenhouse Effect','B.3 Gas Laws','B.4 Thermodynamics (HL)',
+  'C.1 Simple Harmonic Motion','C.2 Wave Model','C.3 Wave Phenomena','C.4 Standing Waves (HL)',
+  'D.1 Gravitational Fields','D.2 Electric and Magnetic Fields','D.3 Motion in EM Fields (HL)',
+  'E.1 Structure of the Atom','E.2 Quantum Physics (HL)',
+  'E.3 Radioactive Decay','E.4 Nuclear Reactions','E.5 Fusion and Fission (HL)'
+],
+'Computer Science':[
+  'Topic 1: System fundamentals — system design and analysis',
+  'Topic 1: System fundamentals — computer architecture and hardware',
+  'Topic 1: System fundamentals — software and operating systems',
+  'Topic 2: Computer organisation — binary and data representation',
+  'Topic 2: Computer organisation — logic gates and Boolean algebra',
+  'Topic 2: Computer organisation — memory, storage and processing',
+  'Topic 3: Networks — network architecture, protocols and security',
+  'Topic 3: Networks — the internet, VPN, wireless networks',
+  'Topic 3: Networks — social and ethical issues of networking',
+  'Topic 4: Computational thinking — algorithms and pseudocode',
+  'Topic 4: Computational thinking — searching and sorting algorithms',
+  'Topic 4: Computational thinking — programming fundamentals (Java/Python)',
+  'Topic 4: Computational thinking — debugging and testing strategies',
+  'Topic 5 (HL): Abstract data structures — stacks, queues, linked lists',
+  'Topic 5 (HL): Abstract data structures — trees and binary search trees',
+  'Topic 6 (HL): Resource management — OS resource allocation, scheduling',
+  'Topic 7 (HL): Control — system models, robotics and control systems',
+  'Case Study 2026: Cyber Security in Healthcare',
+  'Internal Assessment — computational solution (software development project)'
+],
+'Design Technology':[
+  'Core: Human factors and ergonomics — ergonomic principles and user-centred design',
+  'Core: Resource management and sustainable production — materials, waste and life cycle assessment',
+  'Core: Modelling — sketch modelling, computer-aided design (CAD) and prototyping',
+  'Core: Raw material to final product — material properties, manufacturing processes',
+  'Core: Innovation and design — design process, brainstorming, creative problem-solving',
+  'Core: Classic design — design movements, iconic products and design history',
+  'Core: User-centred design — needs, wants, ergonomics, aesthetic considerations',
+  'Core: Sustainability — environmental impact, circular economy, eco-design',
+  'HL: User-centred design (extended) — ethnographic research and advanced UX',
+  'HL: Sustainability (extended) — LCA analysis and green design strategies',
+  'HL: Innovation and markets — commercialisation, intellectual property, entrepreneurship',
+  'HL: Commercial production — manufacturing at scale, costing, quality control',
+  'Internal Assessment — design project (investigation, design, prototyping, testing, evaluation)'
+],
+'ESS (Group 4)':[
+  'Topic 1: Foundations — systems thinking, sustainability and perspectives',
+  'Topic 2: Ecology — ecosystems, energy flows, population dynamics, biogeochemical cycles',
+  'Topic 3: Biodiversity and Conservation — measuring biodiversity, threats and conservation strategies',
+  'Topic 4: Water — freshwater systems, water security, pollution and management',
+  'Topic 5: Land — soil systems, land use, food production and land degradation',
+  'Topic 6: Atmosphere and Climate Change — greenhouse effect, climate change impacts and responses',
+  'Topic 7: Natural Resources and Human Populations — fossil fuels, renewables, demographic transition',
+  'Topic 8 (new 2026): Urban Systems — urbanisation, urban planning and sustainability',
+  'HL Lens: Environmental Law — international environmental agreements and enforcement',
+  'HL Lens: Environmental and Ecological Economics — natural capital, ecosystem services, green economy',
+  'HL Lens: Environmental Ethics — ethical frameworks applied to environmental issues',
+  'Internal Assessment — individual investigation into a local environmental issue'
+],
+'Mathematics AA':[
+  'T1.1 Numbers, surds and scientific notation',
+  'T1.2 Arithmetic and geometric sequences and series',
+  'T1.3 Binomial theorem','T1.4 Proofs (HL)',
+  'T1.5 Complex numbers (HL)','T1.6 Proof by induction (HL)',
+  'T2.1 Functions — domain, range, inverse and composite',
+  'T2.2 Linear, quadratic and polynomial functions',
+  'T2.3 Exponential and logarithmic functions',
+  'T2.4 Rational functions (HL)','T2.5 Transformation of graphs',
+  'T3.1 Geometry of 2D and 3D shapes',
+  'T3.2 Trigonometric functions, equations and identities',
+  'T3.3 Trigonometric applications — sine/cosine rules and vectors',
+  'T3.4 Vector equations of lines and planes (HL)',
+  'T3.5 Complex numbers in polar form (HL)',
+  'T4.1 Descriptive statistics and sampling','T4.2 Probability — classical and Venn',
+  'T4.3 Discrete random variables and binomial distribution',
+  'T4.4 Normal distribution and z-scores',
+  'T4.5 Hypothesis testing and confidence intervals (HL)',
+  'T5.1 Differential calculus — limits and derivatives',
+  'T5.2 Applications of differentiation — turning points, tangents, optimisation',
+  'T5.3 Integral calculus — antiderivatives and definite integrals',
+  'T5.4 Kinematics and area under/between curves',
+  'T5.5 Differential equations (HL)','T5.6 Maclaurin series (HL)'
+],
+'Mathematics AI':[
+  'T1.1 Number skills — percentages, ratios, scientific notation',
+  'T1.2 Sequences — arithmetic and geometric (including financial applications)',
+  'T1.3 Amortisation and annuities (HL)','T1.4 Approximation and error',
+  'T2.1 Functions — domain, range, graphing and modelling',
+  'T2.2 Linear and exponential models',
+  'T2.3 Cubic, logistic and sinusoidal models',
+  'T2.4 Voronoi diagrams (HL)',
+  'T3.1 Geometry — lengths, areas and volumes of 3D solids',
+  'T3.2 Trigonometry — right-angled and non-right-angled triangles',
+  'T3.3 Trigonometric applications, bearings and vectors',
+  'T3.4 Graph theory — minimum spanning trees and Chinese Postman (HL)',
+  'T4.1 Sampling techniques and descriptive statistics',
+  'T4.2 Linear regression and Pearson correlation',
+  'T4.3 Probability — combined and conditional',
+  'T4.4 Normal distribution and standardisation',
+  'T4.5 Hypothesis testing — chi-squared and t-test',
+  'T4.6 Spearman rank correlation (HL)',
+  'T5.1 Differentiation — derivatives and applications',
+  'T5.2 Optimisation and rates of change',
+  'T5.3 Integration — areas and numerical methods (trapezoid rule)',
+  'T5.4 Differential equations — slope fields and Euler method (HL)'
+],
+'Visual Arts':[
+  'Studio Practice — comparative study: formal qualities, function and cultural context',
+  'Studio Practice — process portfolio: inquiry, experimentation and skill development',
+  'Studio Practice — exhibition: selected artworks showing thematic, technical and conceptual range',
+  'Art-making forms — 2D: drawing, painting, printmaking, graphic design',
+  'Art-making forms — 3D: sculpture, ceramics, installation, mixed media',
+  'Art-making forms — lens-based/digital: photography, film, digital art',
+  'Investigating artworks — analysing techniques, meaning and context of art works',
+  'Art in context — cultural, historical and contemporary influences on art',
+  'Comparative study — formal, cultural and contextual analysis of artworks and artists',
+  'HL: Curatorial rationale — written justification for exhibition choices (400 words)',
+  'HL: Extended exhibition — 8–11 artworks with greater conceptual depth',
+  'Theory of knowledge connections — art as a way of knowing'
+],
+'Dance':[
+  'Composition — choreographing dances using time, space, energy and dynamics',
+  'Composition — solo and group choreography: structure, form and thematic development',
+  'Composition — use of stimuli and artistic intention in dance-making',
+  'Performance — technical skills in one or more dance styles/forms',
+  'Performance — expressive qualities, musicality and performance presence',
+  'Performance — solo and ensemble performance work',
+  'Dance Literacy — researching and analysing dance works in their cultural context',
+  'Dance Literacy — understanding choreographic and performance vocabulary',
+  'Dance Literacy — written analysis of professional dance works',
+  'HL: World Dance Study — in-depth research into a specific dance tradition',
+  'HL: Independent critical investigation — extended written study of dance practice',
+  'Internal Assessment — performance and choreography portfolio',
+  'External Assessment — written paper on dance works and practices'
+],
+'Theory of Knowledge':[
+  'Core theme: Knowledge and the Knower — personal and shared knowledge',
+  'Core theme: The Knower\'s perspective — bias, perception and emotion',
+  'Optional theme: Knowledge and Technology',
+  'Optional theme: Knowledge and Language',
+  'Optional theme: Knowledge and Politics',
+  'Optional theme: Knowledge and Religion',
+  'Optional theme: Knowledge and Indigenous Societies',
+  'Area of Knowledge: Natural Sciences — methodology and certainty',
+  'Area of Knowledge: Human Sciences — interpretation and models',
+  'Area of Knowledge: History — evidence, selection and interpretation',
+  'Area of Knowledge: The Arts — creativity and aesthetic judgment',
+  'Area of Knowledge: Mathematics — proof, abstraction and certainty',
+  'Area of Knowledge: Ethics — moral reasoning and frameworks',
+  'TOK Exhibition — objects and real-world connections',
+  'TOK Essay — knowledge questions and exploration'
+]
+};
+
+const subjectEmojis={
+  'Hindi A Literature':'📖','English A Lang & Lit':'📚',
+  'Hindi B':'🇮🇳','English B':'🌐','French B':'🇫🇷','French Ab Initio':'🗼',
+  'Spanish B':'🇪🇸','Spanish Ab Initio':'💃',
+  'Business Management':'💼','Economics':'💰','History':'📜',
+  'Psychology':'🧠','Global Politics':'🌍','ESS (Group 3)':'🌿','ESS (Group 4)':'🌿',
+  'Biology':'🧬','Chemistry':'🧪','Physics':'⚛️',
+  'Computer Science':'💻','Design Technology':'🔧',
+  'Mathematics AA':'📐','Mathematics AI':'📊',
+  'Visual Arts':'🎨','Dance':'💃','Theory of Knowledge':'🤔'
+};
+
+function updateProgress(step){
+  document.getElementById('progressBar').style.width=((step/6)*100)+'%';
+  for(let i=1;i<=6;i++) document.getElementById('ps'+i).classList.toggle('active',i<=step);
+}
+
+function selectLearner(el,p){
+  document.querySelectorAll('#module1 .option-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); state.profile=p;
+  document.getElementById('continueBtn1').classList.remove('hidden');
+}
+function showStep2(){
+  if(!state.profile)return;
+  state.name = document.getElementById('studentName').value.trim();
+  reveal('module2'); updateProgress(1);
+}
+function selectApproach(el,a){
+  document.querySelectorAll('#module2 .option-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); state.approach=a;
+  document.getElementById('continueBtn2').classList.remove('hidden');
+}
+function showStep3(){
+  if(!state.approach)return;
+  buildSubjectGrid(); reveal('module3'); updateProgress(2);
+}
+function buildSubjectGrid(){
+  const g=document.getElementById('subjectGrid'); g.innerHTML='';
+  Object.entries(subjectGroups).forEach(([grpName,subjects])=>{
+    const lbl=document.createElement('div'); lbl.className='group-label';
+    lbl.textContent=grpName; g.appendChild(lbl);
+    subjects.forEach(s=>{
+      const c=document.createElement('div'); c.className='subject-card';
+      c.innerHTML=`${subjectEmojis[s]||'📘'}<br>${s}`;
+      c.onclick=()=>selectSubject(s,c); g.appendChild(c);
+    });
+  });
+}
+function selectSubject(sub,cardEl){
+  document.querySelectorAll('.subject-card').forEach(c=>c.classList.remove('active'));
+  cardEl.classList.add('active'); state.subject=sub;
+  const list=document.getElementById('topicList'); list.innerHTML='';
+  subjectTopics[sub].forEach(t=>{
+    const d=document.createElement('div'); d.className='topic-item';
+    d.innerHTML=`<strong>${t}</strong><span>▶ Study This</span>`;
+    d.onclick=()=>launchSimulation(t); list.appendChild(d);
+  });
+  const sec=document.getElementById('topicSection');
+  sec.classList.remove('hidden');
+  setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function launchSimulation(topic){
+  state.topic=topic;
+  document.getElementById('sim-subtitle').textContent=
+    `📚 ${state.subject} · ${topic} · ${state.approach}`;
+  buildAllPanels(topic, state.subject, state.approach);
+  document.querySelectorAll('.sim-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.querySelectorAll('.sim-panel').forEach((p,i)=>p.classList.toggle('active',i===0));
+  reveal('module4'); updateProgress(3);
+}
+function switchTab(name,el){
+  document.querySelectorAll('.sim-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.sim-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+}
+
+const gu=q=>`https://www.google.com/search?q=${encodeURIComponent(q)}`;
+const yu=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+const ka=q=>`https://www.khanacademy.org/search?page_search_query=${encodeURIComponent(q)}`;
+const bb=q=>`https://www.bbc.co.uk/search?q=${encodeURIComponent(q)}`;
+const qz=q=>`https://quizlet.com/search?query=${encodeURIComponent(q)}&type=sets`;
+const ibq=q=>`https://www.google.com/search?q=${encodeURIComponent('IB past paper '+q+' site:ibo.org OR site:ibdocuments.com OR site:revisionvillage.com')}`;
+const tok=q=>`https://www.google.com/search?q=${encodeURIComponent('TOK knowledge question '+q+' IB')}`;
+const cas=q=>`https://www.google.com/search?q=${encodeURIComponent('CAS project idea '+q+' IB diploma')}`;
+
+function buildAllPanels(topic,subject,approach){
+  const q=`IB DP ${subject} ${topic}`;
+
+  document.getElementById('panel-explain').innerHTML=`
+<div class="launch-bar">
+<div><h3>📖 Understand It</h3><p>Resources to help me learn: <strong>${topic}</strong></p></div>
+<button class="launch-btn" onclick="window.open('${gu(q+' explained notes')}','_blank')">🔎 Search Google</button>
+</div>
+<div class="concept-box">
+<h4>🔑 Search Terms — click to explore</h4>
+<div class="concept-chips">
+<span class="chip" onclick="window.open('${gu(topic+' IB notes')}','_blank')">${topic} IB notes</span>
+<span class="chip" onclick="window.open('${gu(q+' key concepts')}','_blank')">${subject} key concepts</span>
+<span class="chip" onclick="window.open('${gu(q+' revision notes PDF')}','_blank')">Revision notes PDF</span>
+<span class="chip" onclick="window.open('${gu(q+' mind map')}','_blank')">Mind map</span>
+<span class="chip" onclick="window.open('${gu(q+' diagram')}','_blank')">Diagrams</span>
+<span class="chip" onclick="window.open('${gu(q+' formula sheet')}','_blank')">Formula sheet</span>
+</div></div>
+<div class="res-grid">
+<a class="res-card" href="${yu(q+' lesson explained')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">▶️</div>
+<div class="res-source">YouTube</div><div class="res-title">Watch: ${topic} explained</div>
+<div class="res-desc">A clear video walkthrough of ${topic} — perfect for IB students.</div></a>
+<a class="res-card" href="${ka(topic)}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🟢</div>
+<div class="res-source">Khan Academy</div><div class="res-title">Practice on Khan Academy</div>
+<div class="res-desc">Free interactive lessons and practice problems on ${topic}.</div></a>
+<a class="res-card" href="${gu(q+' revision notes site:revisionvillage.com OR site:ibguides.com OR site:studynova.com')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📝</div>
+<div class="res-source">IB Revision Sites</div><div class="res-title">My IB Study Notes</div>
+<div class="res-desc">RevisionVillage, IBGuides, StudyNova — notes written for IB students like me.</div></a>
+<a class="res-card" href="${gu(q+' '+approach+' activity worksheet')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📄</div>
+<div class="res-source">Study Activity</div><div class="res-title">${approach} Activity</div>
+<div class="res-desc">Worksheets and activities for ${approach} — great for active revision.</div></a>
+<a class="res-card" href="${bb(topic)}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📡</div>
+<div class="res-source">BBC</div><div class="res-title">BBC: ${topic}</div>
+<div class="res-desc">Clear, authoritative explanations from BBC Bitesize and BBC News.</div></a>
+<a class="res-card" href="${gu(q+' infographic')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🖼️</div>
+<div class="res-source">Visual Aids</div><div class="res-title">Diagrams &amp; Infographics</div>
+<div class="res-desc">Visual summaries and infographics to help me remember ${topic}.</div></a>
+</div>`;
+
+  document.getElementById('panel-example').innerHTML=`
+<div class="launch-bar">
+<div><h3>🔬 See It in the Real World</h3><p>How does <strong>${topic}</strong> connect to real life?</p></div>
+<button class="launch-btn" onclick="window.open('${gu(q+' real world example case study')}','_blank')">🔎 Search Google</button>
+</div>
+<div class="res-grid">
+<a class="res-card" href="${gu(q+' real world application example')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🌍</div>
+<div class="res-source">Real-World Examples</div><div class="res-title">How ${topic} Works in Real Life</div>
+<div class="res-desc">Discover how ${topic} applies to real problems, technology and global issues.</div></a>
+<a class="res-card" href="${gu(q+' case study research article')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🔬</div>
+<div class="res-source">Case Studies</div><div class="res-title">Academic Case Studies</div>
+<div class="res-desc">Real research and case studies I can reference in my essays and IA.</div></a>
+<a class="res-card" href="${yu(q+' documentary real world')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🎥</div>
+<div class="res-source">Documentary</div><div class="res-title">Watch a Documentary</div>
+<div class="res-desc">Documentaries and expert talks connected to ${topic}.</div></a>
+<a class="res-card" href="${gu(q+' news 2025 2026')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📰</div>
+<div class="res-source">Current Events</div><div class="res-title">Recent News on ${topic}</div>
+<div class="res-desc">Current global events connected to what I'm studying.</div></a>
+<a class="res-card" href="${gu(q+' IB internal assessment example IA')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📋</div>
+<div class="res-source">IA Inspiration</div><div class="res-title">IA Ideas Using ${topic}</div>
+<div class="res-desc">Browse real IB Internal Assessment examples that use ${topic}.</div></a>
+<a class="res-card" href="${gu('TED talk '+topic)}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🎤</div>
+<div class="res-source">TED Talks</div><div class="res-title">TED: ${topic}</div>
+<div class="res-desc">Expert TED and TEDx talks that bring ${topic} to life.</div></a>
+</div>`;
+
+  const quizData=getQuizData(subject,topic);
+  let quizHTML='<div class="quiz-area">';
+  quizData.forEach((q,i)=>{
+    quizHTML+=`<div class="q-block" id="qb${i}">
+<div class="q-text">Q${i+1}. ${q.q}</div>
+<div class="q-options">
+${q.opts.map((o,j)=>`<div class="q-opt" id="qo${i}_${j}" onclick="checkAns(${i},${j},${q.ans})">
+<div class="q-letter">${['A','B','C','D'][j]}</div><span>${o}</span></div>`).join('')}
+</div>
+<div class="q-exp" id="qe${i}">💡 ${q.exp}</div></div>`;
+  });
+  quizHTML+='</div>';
+  quizHTML+=`<div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+<a href="${qz('IB '+subject+' '+topic)}" target="_blank">
+<button style="margin-top:0;background:linear-gradient(135deg,#4255FF,#2d3eb3);">📚 More Flashcards on Quizlet ↗</button></a>
+<a href="${ibq(subject+' '+topic)}" target="_blank">
+<button style="margin-top:0;background:linear-gradient(135deg,#f5a623,#d4880e);">📄 IB Past Paper Questions ↗</button></a>
+<a href="${gu('IB '+subject+' '+topic+' mark scheme marking criteria')}" target="_blank">
+<button style="margin-top:0;" class="ghost-btn">🗂️ Mark Schemes ↗</button></a>
+</div>`;
+  document.getElementById('panel-quiz').innerHTML=quizHTML;
+
+  document.getElementById('panel-connect').innerHTML=`
+<div class="launch-bar">
+<div><h3>🔗 Connect It to Other IB Subjects</h3><p>How does <strong>${topic}</strong> link to TOK, CAS and beyond?</p></div>
+<button class="launch-btn" onclick="window.open('${gu(q+' interdisciplinary connections IB diploma')}','_blank')">🔎 Explore Links</button>
+</div>
+<div class="res-grid">
+<a class="res-card" href="${gu(q+' connection other subjects interdisciplinary')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🔗</div>
+<div class="res-source">Cross-Subject Links</div><div class="res-title">Links to My Other Subjects</div>
+<div class="res-desc">How ${topic} connects to other IB subjects I study.</div></a>
+<a class="res-card" href="${tok(topic)}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🤔</div>
+<div class="res-source">TOK</div><div class="res-title">TOK Knowledge Questions</div>
+<div class="res-desc">TOK questions I could explore related to ${topic}.</div></a>
+<a class="res-card" href="${cas(topic)}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🌱</div>
+<div class="res-source">CAS</div><div class="res-title">CAS Ideas for ${topic}</div>
+<div class="res-desc">Creativity, Activity and Service project ideas inspired by ${topic}.</div></a>
+<a class="res-card" href="${gu(q+' global issue sustainability SDG')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">🌐</div>
+<div class="res-source">Global Issues</div><div class="res-title">UN SDGs &amp; Global Challenges</div>
+<div class="res-desc">How ${topic} connects to Sustainable Development Goals.</div></a>
+<a class="res-card" href="${gu(q+' extended essay topic ideas IB EE')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">📓</div>
+<div class="res-source">Extended Essay</div><div class="res-title">EE Ideas Using ${topic}</div>
+<div class="res-desc">Extended Essay research questions I could explore with ${topic}.</div></a>
+<a class="res-card" href="${gu(q+' ethics moral implications debate')}" target="_blank">
+<div class="res-arrow">↗</div><div class="res-icon">⚖️</div>
+<div class="res-source">Ethics</div><div class="res-title">Ethical Dimensions</div>
+<div class="res-desc">Ethical debates and moral questions connected to ${topic}.</div></a>
+</div>`;
+}
+
+function getQuizData(subject,topic){
+  return [
+  {
+    q:`Which of the following BEST describes "${topic}" in IB DP ${subject}?`,
+    opts:[
+      `A foundational concept involving systematic study of ${topic.split(' ').slice(-1)[0]}`,
+      `A purely theoretical framework with no practical applications`,
+      `A concept exclusive to Higher Level ${subject} only`,
+      `A social science term borrowed from another discipline`
+    ],
+    ans:0,
+    exp:`In IB DP ${subject}, "${topic}" is a core concept with both theoretical foundations and real-world applications, studied at both SL and HL.`
+  },
+  {
+    q:`When studying "${topic}", which IB ATL skill am I MOST likely developing?`,
+    opts:[
+      'Social skills — forming and maintaining peer relationships',
+      'Thinking skills — critical analysis and evaluation of evidence',
+      'Physical skills — manual dexterity and coordination',
+      'Linguistic skills — translation between languages'
+    ],
+    ans:1,
+    exp:`Studying "${topic}" primarily develops my Thinking Skills (critical, creative and transfer thinking), though Communication and Research skills are also involved.`
+  },
+  {
+    q:`I am creating my Internal Assessment (IA) based on "${topic}". Which approach is MOST appropriate?`,
+    opts:[
+      'Copying data from a textbook without personal investigation',
+      'Designing an original investigation with a clear research question, methodology and analysis',
+      `Writing a general essay about all aspects of ${subject}`,
+      'Summarising an existing published paper without adding new analysis'
+    ],
+    ans:1,
+    exp:`IB IAs require an original research question, personal investigation, appropriate methodology and critical analysis — key features of strong academic work.`
+  },
+  {
+    q:`Which of the following is a REAL-WORLD application or significance of "${topic}"?`,
+    opts:[
+      'It has no known real-world application outside classrooms',
+      'It is only relevant in developed countries',
+      'It connects to global challenges, technology or human society in meaningful ways',
+      'It was disproved in recent scientific literature'
+    ],
+    ans:2,
+    exp:`IB emphasises real-world relevance. "${topic}" connects to broader global and local contexts — I can use these connections in my essays and IAs.`
+  },
+  {
+    q:`In my TOK (Theory of Knowledge) essay or exhibition, which question best connects to "${topic}"?`,
+    opts:[
+      `"What is the exact formula for ${topic}?"`,
+      `"How do we know what we know about ${topic}, and what are the limits of this knowledge?"`,
+      `"Who invented ${topic}?"`,
+      `"What year was ${topic} added to the IB syllabus?"`
+    ],
+    ans:1,
+    exp:`TOK asks me to reflect on the nature and limits of knowledge — "How do we know?" is the central TOK question I can apply to any area of knowledge.`
+  }
+  ];
+}
+
+function checkAns(qi,optIdx,correct){
+  const block=document.getElementById('qb'+qi);
+  block.querySelectorAll('.q-opt').forEach((o,j)=>{
+    o.classList.add('disabled'); o.onclick=null;
+    if(j===correct) o.classList.add('correct');
+    else if(j===optIdx) o.classList.add('wrong');
+  });
+  document.getElementById('qe'+qi).style.display='block';
+}
+
+function showStep5(){ reveal('module5'); updateProgress(5); }
+function generateReport(){
+  const conf=document.getElementById('confidence').value;
+  const refl=document.getElementById('reflection').value.trim();
+  if(!conf){alert('Please select your confidence level first.');return;}
+  if(!refl){alert('Please write your reflection before generating your report.');return;}
+  state.confidence=conf; state.reflection=refl;
+  state.atl=Array.from(document.querySelectorAll('.atl-item input:checked')).map(c=>c.value);
+  document.getElementById('rName').textContent=state.name||'—';
+  document.getElementById('rProfile').textContent=state.profile;
+  document.getElementById('rApproach').textContent=state.approach;
+  document.getElementById('rSubject').textContent=state.subject;
+  document.getElementById('rTopic').textContent=state.topic;
+  document.getElementById('rConfidence').textContent=state.confidence;
+  document.getElementById('rATL').textContent=state.atl.length?state.atl.join(' · '):'None selected';
+  document.getElementById('rReflection').textContent=state.reflection;
+  document.getElementById('rDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  reveal('module6'); updateProgress(6);
+}
+
+function shareWhatsApp(){
+  const name=state.name?`Student: ${state.name}\n`:'';
+  const m=`🎓 My IB Learning Report — JPIS Jaipur\n\n${name}Profile: ${state.profile}\nApproach: ${state.approach}\nSubject: ${state.subject}\nTopic: ${state.topic}\nConfidence: ${state.confidence}\nATL Skills: ${state.atl.join(', ')||'None'}\n\nMy Reflection:\n${state.reflection}\n\n⚡ Powered by interACTIVE EDUCATION`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(m)}`,'_blank');
+}
+function shareEmail(){
+  const name=state.name?`Student: ${state.name}\n`:'';
+  const s='My IB Learning Report — JPIS Jaipur';
+  const b=`My IB Learning Report\nJayshree Periwal International School, Jaipur\n\n${name}Learner Profile: ${state.profile}\nLearning Approach: ${state.approach}\nSubject: ${state.subject}\nTopic: ${state.topic}\nConfidence: ${state.confidence}\nATL Skills: ${state.atl.join(', ')||'None'}\n\nMy Reflection:\n${state.reflection}\n\nDate: ${new Date().toLocaleDateString()}\n\nPowered by interACTIVE EDUCATION`;
+  window.location.href=`mailto:?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+}
+
+function reveal(id){
+  const el=document.getElementById(id);
+  el.classList.remove('hidden');
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+function resetPlatform(){
+  if(confirm('Start a new study session? Your current progress will be lost.'))location.reload();
+}
+</script>
+</body>
+</html>
